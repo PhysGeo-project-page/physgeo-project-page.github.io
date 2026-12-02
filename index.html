@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PhysGeo: Simulation-Grounded Video Generation with Controllable Physics and Lighting</title>
   <meta name="description" content="Simulation-grounded video generation with controllable physics and lighting.">
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="static/style.css">
+  <link rel="stylesheet" href="static/realart.css">
 </head>
 <body>
 
@@ -16,17 +19,15 @@
       <div class="container is-max-desktop">
         <div class="columns is-centered">
           <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title"><span class="tl">PhysGeo: Simulation-Grounded Video Generation</span><span class="tl">with Controllable Physics and Lighting</span></h1>
-            <p class="authors">Yiming Luo &nbsp;&middot;&nbsp; Molan Yang &nbsp;&middot;&nbsp; Andrew Davison &nbsp;&middot;&nbsp; Abhijeet Ghosh</p><p class="aff">Imperial College London</p><p class="aff">Under preparation for SIGGRAPH 2027</p>
-            <div class="publication-links">
-<span class="link-block"><a href="#overview" class="external-link button is-normal is-rounded"><span>Overview</span></a></span>
-<span class="link-block"><a href="#method" class="external-link button is-normal is-rounded"><span>Method</span></a></span>
-<span class="link-block"><a href="#results" class="external-link button is-normal is-rounded"><span>Results</span></a></span>
-<span class="link-block"><a href="#compare" class="external-link button is-normal is-rounded"><span>Comparison</span></a></span>
-<span class="link-block"><a href="#control" class="external-link button is-normal is-rounded"><span>Physics Control</span></a></span>
-<span class="link-block"><a href="#measured" class="external-link button is-normal is-rounded"><span>Measured Physics</span></a></span>
-<span class="link-block"><a href="#relighting" class="external-link button is-normal is-rounded"><span>Relighting</span></a></span>
+            <h1 class="hero__title"><span class="hero__title-text"><span class="hero__title-main">PhysGeo:</span> <span class="hero__title-sub">Simulation-Grounded Video Generation<br class="br-wide"> with Controllable Physics and Lighting</span></span></h1>
+            <div class="authors">
+              <span class="authors__item">Yiming Luo</span>
+              <span class="authors__item">Molan Yang</span>
+              <span class="authors__item">Andrew Davison</span>
+              <span class="authors__item">Abhijeet Ghosh</span>
             </div>
+            <div class="affiliations"><span>Imperial College London</span></div>
+            <p class="venue">Under preparation for SIGGRAPH 2027</p>
           </div>
         </div>
       </div>
@@ -44,18 +45,16 @@
     <figure><video data-src="ours_cloth" muted loop playsinline></video>
       <figcaption>Drop the blue cloth into the grey square tub.</figcaption></figure>
   </div>
-        <h2 class="subtitle has-text-left">A single photograph is turned into a physical scene, the scene is
+        <p class="caption teaser-caption">A single photograph is turned into a physical scene, the scene is
           simulated, and a video model renders the simulated motion back into the photograph. The same geometry then
-          lets us change the physics or relight the result.</h2>
+          lets us change the physics or relight the result.</p>
       </div>
     </div>
   </section>
-  <hr>
 
   <section class="section" id="overview">
     <div class="container is-max-desktop"><h2 class="title is-3">Abstract</h2><div class="content has-text-justified abstract"><p>Recent advances in video generation have enabled the synthesis of visually realistic videos from a single image. However, generating physically plausible and controllable interactions remains challenging, particularly in scenes involving multiple objects, where contact and motion depend on the underlying physical properties and spatial relationships. Text-based conditioning provides limited control over these interactions and their outcomes. We introduce <strong>PhysGeo</strong>, a geometry-guided video generation framework that integrates explicit physical simulation with generative video synthesis. Given a reference image and scene-level physical priors, PhysGeo reconstructs a rigid-body scene and simulates its dynamic evolution. The simulated trajectories are projected into the reference camera to obtain temporally aligned depth and normal sequences, which condition a Cosmos video generation model through a lightweight geometry interface. By learning geometry conditioning from real-world robot videos with estimated depth, our approach avoids the need for photorealistic simulation data during training. Explicit physical simulation further allows users to control object dynamics by modifying physical properties and contact conditions, while preserving the appearance of the reference image. Beyond motion control, the underlying geometric representation enables consistent relighting of dynamic scenes. Using the simulated geometry, we compute spatially and temporally varying illumination and shadows under user-specified light configurations, and employ a GR3EN-based generative relighting module to synthesize the corresponding video appearance. By decoupling physical dynamics from illumination, PhysGeo provides independent control over motion and lighting within a unified video generation framework.</p></div></div>
   </section>
-  <hr>
 
   <section class="section" id="method">
     <div class="container is-max-widescreen">
@@ -106,7 +105,6 @@
   </div>
 </div>
   </section>
-  <hr>
 
   <section class="section" id="results">
     <div class="container is-max-widescreen">
@@ -141,7 +139,6 @@
   </div>
 </div>
   </section>
-  <hr>
 
   <section class="section" id="compare">
     <div class="container is-max-widescreen">
@@ -228,7 +225,6 @@
   </div>
 </div>
   </section>
-  <hr>
 
   <section class="section" id="control">
     <div class="container is-max-widescreen">
@@ -254,7 +250,6 @@
   </div>
 </div>
   </section>
-  <hr>
 
   <section class="section" id="measured">
     <div class="container is-max-widescreen">
@@ -274,7 +269,6 @@
   </div>
 </div>
   </section>
-  <hr>
 
   <section class="section" id="relighting">
     <div class="container is-max-desktop">
