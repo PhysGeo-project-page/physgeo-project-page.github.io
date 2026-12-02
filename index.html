@@ -58,23 +58,7 @@
   <hr>
 
   <section class="section" id="overview">
-    <div class="container is-max-desktop">
-  <h2 class="title is-3">Abstract</h2><div class="content has-text-justified">
-  <p>A video can look convincing while depicting the wrong physical outcome. The problem is sharpest when several objects
-    interact: the generator has to decide which body moves, how contact changes its motion and how that change spreads
-    through the scene. Text prompts specify none of this precisely.</p>
-  <p>PhysGeo makes the outcome explicit. From the reference image and a few scene priors we build a rigid-body scene and
-    simulate it. The resulting trajectory is projected into the photograph's camera as per-frame depth and surface normals,
-    and a Cosmos video generator, adapted with a light-weight geometry interface, renders a video that follows this
-    geometry while keeping the look of the photograph. The interface is learned from real robot videos with estimated
-    depth, so no photorealistic simulator rendering is ever needed for training. Because the physics lives in the
-    simulator, changing a mass or a contact changes the generated video, with the same image and the same prompt.</p>
-  <p>The same explicit geometry also makes the result relightable. Every generated frame stays aligned with the
-    simulated depth and normals, so after generation we can place coloured lights in the 3D scene, move them over
-    time and compute where light and shadow fall; a generative pass built on
-    <a href="https://gr3en-relight.github.io/">GR3EN</a> then re-synthesises the video under that lighting. Physics
-    and lighting are thus controlled separately, and neither is left to the text prompt.</p>
-</div></div>
+    <div class="container is-max-desktop"><h2 class="title is-3">Abstract</h2><div class="content has-text-justified abstract"><p>Recent advances in video generation have enabled the synthesis of visually realistic videos from a single image. However, generating physically plausible and controllable interactions remains challenging, particularly in scenes involving multiple objects, where contact and motion depend on the underlying physical properties and spatial relationships. Text-based conditioning provides limited control over these interactions and their outcomes. We introduce <strong>PhysGeo</strong>, a geometry-guided video generation framework that integrates explicit physical simulation with generative video synthesis. Given a reference image and scene-level physical priors, PhysGeo reconstructs a rigid-body scene and simulates its dynamic evolution. The simulated trajectories are projected into the reference camera to obtain temporally aligned depth and normal sequences, which condition a Cosmos video generation model through a lightweight geometry interface. By learning geometry conditioning from real-world robot videos with estimated depth, our approach avoids the need for photorealistic simulation data during training. Explicit physical simulation further allows users to control object dynamics by modifying physical properties and contact conditions, while preserving the appearance of the reference image. Beyond motion control, the underlying geometric representation enables consistent relighting of dynamic scenes. Using the simulated geometry, we compute spatially and temporally varying illumination and shadows under user-specified light configurations, and employ a GR3EN-based generative relighting module to synthesize the corresponding video appearance. By decoupling physical dynamics from illumination, PhysGeo provides independent control over motion and lighting within a unified video generation framework.</p></div></div>
   </section>
   <hr>
 
