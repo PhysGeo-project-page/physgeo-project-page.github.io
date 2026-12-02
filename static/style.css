@@ -119,3 +119,5 @@ figure.ours .score i::after { background: #000; }
 .rscene { height: 2.4rem; }
 .three.four { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 900px) { .three.four { grid-template-columns: 1fr; } }
+#relighting .video-wipe-container { max-width: 640px; }  /* native resolution of the clips */
+#relighting .wipe-labels { max-width: 640px; margin-left: auto; margin-right: auto; }
