@@ -69,6 +69,11 @@
     geometry while keeping the look of the photograph. The interface is learned from real robot videos with estimated
     depth, so no photorealistic simulator rendering is ever needed for training. Because the physics lives in the
     simulator, changing a mass or a contact changes the generated video, with the same image and the same prompt.</p>
+  <p>The same explicit geometry also makes the result relightable. Every generated frame stays aligned with the
+    simulated depth and normals, so after generation we can place coloured lights in the 3D scene, move them over
+    time and compute where light and shadow fall; a generative pass built on
+    <a href="https://gr3en-relight.github.io/">GR3EN</a> then re-synthesises the video under that lighting. Physics
+    and lighting are thus controlled separately, and neither is left to the text prompt.</p>
 </div></div>
   </section>
   <hr>
