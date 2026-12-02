@@ -16,7 +16,7 @@
       <div class="container is-max-desktop">
         <div class="columns is-centered">
           <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">PhysGeo: Simulation-Grounded Video Generation<br>with Controllable Physics and Lighting</h1>
+            <h1 class="title is-1 publication-title"><span class="tl">PhysGeo: Simulation-Grounded Video Generation</span><span class="tl">with Controllable Physics and Lighting</span></h1>
             <div class="is-size-5 publication-authors">
               <span class="author-block">Yiming Luo,</span>
               <span class="author-block">Molan Yang,</span>
@@ -274,8 +274,11 @@
   <section class="section" id="measured">
     <div class="container is-max-widescreen">
   <h2 class="title is-3">Measured physics</h2>
-  <p class="intro">A scene from a public physics benchmark for video models, scored by the benchmark's own tracker and
-    evaluator. Baseline videos are the ones released with the benchmark.</p>
+  <p class="intro">We evaluate on <a href="https://arxiv.org/abs/2610.08791">World Models&rsquo; Last Exam in Physics</a>,
+    a public benchmark of 40 controlled physics tasks for video models. Shown here is its task P5, an equal-mass
+    collision: one ball strikes a resting ball of the same mass, so its momentum should transfer to the second ball.
+    Scores (0&ndash;100) come from the benchmark&rsquo;s own tracker and evaluator, and the baseline videos are the
+    ones released with the benchmark.</p>
 
   <h3 class="title is-5 sub">Equal-mass collision &mdash; momentum must carry over to the resting ball</h3>
   <div class="grid g4 sync" data-group="m_p5" style="--ar:640/366">
