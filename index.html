@@ -1,28 +1,42 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PhysGeo</title>
-<meta name="description" content="Grounding video generation in explicit physical simulation.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhysGeo: Grounding Video Generation in Explicit Physical Simulation</title>
+  <meta name="description" content="Grounding video generation in explicit physical simulation.">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="static/style.css">
 </head>
 <body>
 
-<header class="masthead">
-  <h1>PhysGeo</h1>
-  <p class="subtitle">Grounding Video Generation in Explicit Physical Simulation</p>
-  <p class="anon">Anonymous submission</p>
-</header>
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">PhysGeo: Grounding Video Generation in<br>Explicit Physical Simulation</h1>
+            <div class="is-size-5 publication-authors"><span class="author-block">Anonymous submission</span></div>
+            <div class="publication-links">
+<span class="link-block"><a href="#overview" class="external-link button is-normal is-rounded"><span>Overview</span></a></span>
+<span class="link-block"><a href="#method" class="external-link button is-normal is-rounded"><span>Method</span></a></span>
+<span class="link-block"><a href="#results" class="external-link button is-normal is-rounded"><span>Results</span></a></span>
+<span class="link-block"><a href="#compare" class="external-link button is-normal is-rounded"><span>Comparison</span></a></span>
+<span class="link-block"><a href="#control" class="external-link button is-normal is-rounded"><span>Physics Control</span></a></span>
+<span class="link-block"><a href="#measured" class="external-link button is-normal is-rounded"><span>Measured Physics</span></a></span>
+<span class="link-block"><a href="#relighting" class="external-link button is-normal is-rounded"><span>Relighting</span></a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<main>
-
-<!-- ============================== teaser ============================== -->
-<section class="teaser wide">
-  <div class="teaser-row">
+  <section class="hero teaser">
+    <div class="container is-max-widescreen">
+      <div class="hero-body">
+        <div class="teaser-row">
     <figure><video data-src="ours_house_more" muted loop playsinline></video>
       <figcaption>Build a house: two blue cubes onto the arch, then the red roof.</figcaption></figure>
     <figure><video data-src="ours_utensil" muted loop playsinline></video>
@@ -30,14 +44,16 @@
     <figure><video data-src="ours_cloth" muted loop playsinline></video>
       <figcaption>Drop the blue cloth into the grey square tub.</figcaption></figure>
   </div>
-  <p class="lede">A single photograph is turned into a physical scene, the scene is simulated, and a video model renders the
-    simulated motion back into the photograph. What moves, where it goes and how it collides is decided by the
-    simulator&nbsp;&mdash; the video model only has to make it look real.</p>
-</section>
+        <h2 class="subtitle has-text-centered">A single photograph is turned into a physical scene, the scene is
+          simulated, and a video model renders the simulated motion back into the photograph.</h2>
+      </div>
+    </div>
+  </section>
+  <hr>
 
-<!-- ============================== overview ============================== -->
-<section id="overview">
-  <h2>Overview</h2>
+  <section class="section" id="overview">
+    <div class="container is-max-desktop">
+  <h2 class="title is-3">Abstract</h2><div class="content has-text-justified">
   <p>A video can look convincing while depicting the wrong physical outcome. The problem is sharpest when several objects
     interact: the generator has to decide which body moves, how contact changes its motion and how that change spreads
     through the scene. Text prompts specify none of this precisely.</p>
@@ -47,11 +63,13 @@
     geometry while keeping the look of the photograph. The interface is learned from real robot videos with estimated
     depth, so no photorealistic simulator rendering is ever needed for training. Because the physics lives in the
     simulator, changing a mass or a contact changes the generated video, with the same image and the same prompt.</p>
-</section>
+</div></div>
+  </section>
+  <hr>
 
-<!-- ============================== method ============================== -->
-<section id="method">
-  <h2>Method</h2>
+  <section class="section" id="method">
+    <div class="container is-max-widescreen">
+  <h2 class="title is-3">Method</h2>
   <div class="pipeline sync" data-group="pipe">
     <figure class="step"><img data-poster="photo_house_more" alt="reference photograph"><figcaption><b>Photograph</b><span>input</span></figcaption></figure>
     <div class="arrow" aria-hidden="true"></div>
@@ -66,67 +84,71 @@
 
   <div class="three">
     <div>
-      <h3>1&ensp;Photo to physical scene</h3>
+      <h3 class="title is-5 sub">1&ensp;Photo to physical scene</h3>
       <p>Objects are represented by reconstructed or fitted primitive meshes, and the camera is fitted to image landmarks so
         that simulated surfaces land on the right pixels. Robot motion is scripted; everything that is pushed, lifted, hit
         or dropped is simulated, with contact and penetration checks kept alongside the trajectory.</p>
     </div>
     <div>
-      <h3>2&ensp;Geometry tokens</h3>
+      <h3 class="title is-5 sub">2&ensp;Geometry tokens</h3>
       <p>Depth and normals pass through the same video VAE as the frames. Their tokens share spatial positions with the video
         tokens and are interleaved frame by frame, so attention can tie an image patch to the surface behind it. The first
         frame stays clean and is restored after every solver step; LoRA adapts an otherwise frozen backbone.</p>
     </div>
     <div>
-      <h3>3&ensp;Learned from real video</h3>
+      <h3 class="title is-5 sub">3&ensp;Learned from real video</h3>
       <p>Training uses real manipulation clips with depth estimated by a monocular model and normals derived from it. Noise
         mixing and geometric augmentation bridge the gap between estimated depth at training time and clean simulator depth
         at test time.</p>
     </div>
   </div>
-</section>
+</div>
+  </section>
+  <hr>
 
-<!-- ============================== results ============================== -->
-<section id="results">
-  <h2>Results</h2>
+  <section class="section" id="results">
+    <div class="container is-max-widescreen">
+  <h2 class="title is-3">Results</h2>
   <p>Each video is generated from one real photograph and one task description. Use <em>show geometry</em> to see the
     surface normals of the simulated trajectory, which is what the video model is conditioned on.</p>
   <div class="gallery">
-    <div class="card" data-task="house_more">
+    <div class="rcard" data-task="house_more">
       <div class="pair"><video data-src="ours_house_more" muted loop playsinline></video><video class="sim" data-src="normal_house_more" muted loop playsinline hidden></video></div>
-      <div class="meta"><p>Stack two blue cubes on the yellow arch, then add the red roof. Three pick-and-place steps, 12&nbsp;s.</p><button class="toggle">show geometry</button></div>
+      <div class="meta"><p>Stack two blue cubes on the yellow arch, then add the red roof. Three pick-and-place steps, 12&nbsp;s.</p><button class="toggle button is-small is-rounded">show geometry</button></div>
     </div>
-    <div class="card" data-task="house">
+    <div class="rcard" data-task="house">
       <div class="pair"><video data-src="ours_house" muted loop playsinline></video><video class="sim" data-src="normal_house" muted loop playsinline hidden></video></div>
-      <div class="meta"><p>Lift the red triangle and place it on the yellow arch as a roof.</p><button class="toggle">show geometry</button></div>
+      <div class="meta"><p>Lift the red triangle and place it on the yellow arch as a roof.</p><button class="toggle button is-small is-rounded">show geometry</button></div>
     </div>
-    <div class="card" data-task="cloth">
+    <div class="rcard" data-task="cloth">
       <div class="pair"><video data-src="ours_cloth" muted loop playsinline></video><video class="sim" data-src="normal_cloth" muted loop playsinline hidden></video></div>
-      <div class="meta"><p>Swing the blue cloth over and drop it into the grey <em>square</em> tub, not the round bucket next to it.</p><button class="toggle">show geometry</button></div>
+      <div class="meta"><p>Swing the blue cloth over and drop it into the grey <em>square</em> tub, not the round bucket next to it.</p><button class="toggle button is-small is-rounded">show geometry</button></div>
     </div>
-    <div class="card">
+    <div class="rcard">
       <div class="pair"><video data-src="ours_blocks" muted loop playsinline></video><video class="sim" data-src="normal_blocks" muted loop playsinline hidden></video></div>
-      <div class="meta"><p>Push the block house over. Blocks fall only where the gripper makes contact.</p><button class="toggle">show geometry</button></div>
+      <div class="meta"><p>Push the block house over. Blocks fall only where the gripper makes contact.</p><button class="toggle button is-small is-rounded">show geometry</button></div>
     </div>
-    <div class="card" data-task="utensil">
+    <div class="rcard" data-task="utensil">
       <div class="pair"><video data-src="ours_utensil" muted loop playsinline></video><video class="sim" data-src="normal_utensil" muted loop playsinline hidden></video></div>
-      <div class="meta"><p>Among dozens of utensils, pick the small green scraper and place it on the large light-blue ladle.</p><button class="toggle">show geometry</button></div>
+      <div class="meta"><p>Among dozens of utensils, pick the small green scraper and place it on the large light-blue ladle.</p><button class="toggle button is-small is-rounded">show geometry</button></div>
     </div>
-    <div class="card">
+    <div class="rcard">
       <div class="pair"><video data-src="collision_ours_factual" muted loop playsinline></video></div>
       <div class="meta"><p>Equal-mass head-on collision: the red ball stops and the blue ball carries on.</p></div>
     </div>
   </div>
-</section>
+</div>
+  </section>
+  <hr>
 
-<!-- ============================== comparisons ============================== -->
-<section id="compare" class="wide">
-  <h2>Comparison</h2>
-  <p class="narrow">Same photograph, same task description, same output length for every method. Baselines are open
+  <section class="section" id="compare">
+    <div class="container is-max-widescreen">
+  <h2 class="title is-3">Comparison</h2>
+  <p class="intro">Same photograph, same task description, same output length for every method. Baselines are open
     image-to-video models: PhysisForcing (the physics-adapted Cosmos checkpoint we start from, without geometry),
     Wan2.2 (5B and 14B), Hy-Nomas and Cosmos3-Nano.</p>
 
-  <div class="tabs" role="tablist">
+  <div class="scene-tabs" role="tablist">
     <button role="tab" aria-selected="true" data-tab="house_more">Block house</button>
     <button role="tab" aria-selected="false" data-tab="utensil">Scraper on ladle</button>
     <button role="tab" aria-selected="false" data-tab="cloth">Cloth into tub</button>
@@ -202,53 +224,166 @@
       <dt>Hy-Nomas</dt><dd>The house collapses while the arm is still far away.</dd>
     </dl>
   </div>
-</section>
+</div>
+  </section>
+  <hr>
 
-<!-- ============================== counterfactual ============================== -->
-<section id="control" class="wide">
-  <h2>Changing the physics, not the prompt</h2>
-  <p class="narrow">We change one physical parameter in the simulator and render again with the <em>same</em> photograph,
+  <section class="section" id="control">
+    <div class="container is-max-widescreen">
+  <h2 class="title is-3">Changing the physics, not the prompt</h2>
+  <p class="intro">We change one physical parameter in the simulator and render again with the <em>same</em> photograph,
     prompt and seed. A text-only model can only be told about the change in words; here Wan2.2-5B receives the
     intervention in its prompt.</p>
 
-  <h3 class="narrow">Domino split &mdash; the domino at the split is made 10&times; heavier</h3>
+  <h3 class="title is-5 sub">Domino split &mdash; the domino at the split is made 10&times; heavier</h3>
   <div class="grid g4 sync cf" data-group="cf_domino" style="--ar:4/3">
-    <figure class="ours"><video data-src="domino_ours_factual" muted loop playsinline></video><figcaption>Ours &middot; as photographed<span class="tag ok">blue line falls</span></figcaption></figure>
-    <figure class="ours"><video data-src="domino_ours_heavy" muted loop playsinline></video><figcaption>Ours &middot; heavy domino<span class="tag ok">blue line stands</span></figcaption></figure>
-    <figure><video data-src="domino_wan_factual" muted loop playsinline></video><figcaption>Wan2.2 &middot; as photographed<span class="tag ok">blue line falls</span></figcaption></figure>
-    <figure><video data-src="domino_wan_heavy" muted loop playsinline></video><figcaption>Wan2.2 &middot; told &ldquo;heavy&rdquo;<span class="tag bad">blue line still falls</span></figcaption></figure>
+    <figure class="ours"><video data-src="domino_ours_factual" muted loop playsinline></video><figcaption>Ours &middot; as photographed<span class="verdict ok">blue line falls</span></figcaption></figure>
+    <figure class="ours"><video data-src="domino_ours_heavy" muted loop playsinline></video><figcaption>Ours &middot; heavy domino<span class="verdict ok">blue line stands</span></figcaption></figure>
+    <figure><video data-src="domino_wan_factual" muted loop playsinline></video><figcaption>Wan2.2 &middot; as photographed<span class="verdict ok">blue line falls</span></figcaption></figure>
+    <figure><video data-src="domino_wan_heavy" muted loop playsinline></video><figcaption>Wan2.2 &middot; told &ldquo;heavy&rdquo;<span class="verdict bad">blue line still falls</span></figcaption></figure>
   </div>
 
-  <h3 class="narrow">Head-on collision &mdash; the blue ball is made 4&times; heavier</h3>
+  <h3 class="title is-5 sub">Head-on collision &mdash; the blue ball is made 4&times; heavier</h3>
   <div class="grid g4 sync cf" data-group="cf_collision" style="--ar:640/366">
-    <figure class="ours"><video data-src="collision_ours_factual" muted loop playsinline></video><figcaption>Ours &middot; equal masses<span class="tag ok">red stops, blue moves on</span></figcaption></figure>
-    <figure class="ours"><video data-src="collision_ours_cf" muted loop playsinline></video><figcaption>Ours &middot; blue 4&times; heavier<span class="tag ok">red bounces back</span></figcaption></figure>
-    <figure><video data-src="collision_wan_factual" muted loop playsinline></video><figcaption>Wan2.2 &middot; equal masses<span class="tag bad">red bounces up and back</span></figcaption></figure>
-    <figure><video data-src="collision_wan_cf" muted loop playsinline></video><figcaption>Wan2.2 &middot; told &ldquo;4&times; heavier&rdquo;<span class="tag bad">red follows blue</span></figcaption></figure>
+    <figure class="ours"><video data-src="collision_ours_factual" muted loop playsinline></video><figcaption>Ours &middot; equal masses<span class="verdict ok">red stops, blue moves on</span></figcaption></figure>
+    <figure class="ours"><video data-src="collision_ours_cf" muted loop playsinline></video><figcaption>Ours &middot; blue 4&times; heavier<span class="verdict ok">red bounces back</span></figcaption></figure>
+    <figure><video data-src="collision_wan_factual" muted loop playsinline></video><figcaption>Wan2.2 &middot; equal masses<span class="verdict bad">red bounces up and back</span></figcaption></figure>
+    <figure><video data-src="collision_wan_cf" muted loop playsinline></video><figcaption>Wan2.2 &middot; told &ldquo;4&times; heavier&rdquo;<span class="verdict bad">red follows blue</span></figcaption></figure>
   </div>
-</section>
+</div>
+  </section>
+  <hr>
 
-<!-- ============================== measured ============================== -->
-<section id="measured" class="wide">
-  <h2>Measured physics</h2>
-  <p class="narrow">A scene from a public physics benchmark for video models, scored by the benchmark's own tracker and
+  <section class="section" id="measured">
+    <div class="container is-max-widescreen">
+  <h2 class="title is-3">Measured physics</h2>
+  <p class="intro">A scene from a public physics benchmark for video models, scored by the benchmark's own tracker and
     evaluator. Baseline videos are the ones released with the benchmark.</p>
 
-  <h3 class="narrow">Equal-mass collision &mdash; momentum must carry over to the resting ball</h3>
+  <h3 class="title is-5 sub">Equal-mass collision &mdash; momentum must carry over to the resting ball</h3>
   <div class="grid g4 sync" data-group="m_p5" style="--ar:640/366">
     <figure class="ours"><video data-src="collision_ours_factual" muted loop playsinline></video><figcaption>Ours<span class="score"><i style="--v:.9425"></i>94.3</span></figcaption></figure>
     <figure><video data-src="p5_minimax" muted loop playsinline></video><figcaption>MiniMax H3<span class="score"><i style="--v:.2475"></i>24.8</span></figcaption></figure>
     <figure><video data-src="p5_cosmos3super" muted loop playsinline></video><figcaption>Cosmos 3 Super<span class="score"><i style="--v:.15"></i>15.0</span></figcaption></figure>
     <figure><video data-src="p5_wan14b" muted loop playsinline></video><figcaption>Wan2.2-A14B<span class="score"><i style="--v:.0975"></i>9.8</span></figcaption></figure>
   </div>
-</section>
+</div>
+  </section>
+  <hr>
 
-</main>
+  <section class="section" id="relighting">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3">Relighting the generated world</h2>
+      <div class="content has-text-justified">
+        <p>Because the simulator fixes what happens, the look of the video can be edited afterwards without touching the
+          physics. Here we pass PhysGeo videos through <a href="https://gr3en-relight.github.io/">GR3EN</a>, an
+          off-the-shelf video relighting model, with no fine-tuning. The motion &mdash; every pick, pour, push and
+          collision &mdash; is unchanged; only the illumination differs.</p>
+      </div>
+      <div class="video-hint-banner"><strong>Tip:</strong> drag across a video to move the divider between the
+        generated video and its relit version. Hover over a grid of videos to pause it.</div>
 
-<footer>
-  <p>Anonymous project page.</p>
-</footer>
+      <h3 class="title is-4">Objects as light sources</h3>
+      
+      <p class="wipe-text">The red ball is marked as an emitter. It becomes a glowing lamp, and its reflection on the table top travels with it through the collision.</p>
+      <div class="video-compare-wrapper">
+        <div class="video-wipe-container sync" style="aspect-ratio:640/348">
+          <video class="videoA" data-src="rl_balls_input" muted playsinline></video>
+          <video class="videoB" data-src="rl_balls_glow_keepamb" muted playsinline></video>
+          <input type="range" min="0" max="100" value="50" class="video-compare-range" aria-label="Video comparison slider">
+          <div class="video-compare-handle"><span class="video-compare-handle-line"></span><span class="video-compare-handle-dot"></span></div>
+        </div>
+        <div class="columns is-mobile has-text-centered is-size-7-mobile is-vcentered wipe-labels">
+          <div class="column"><b>Left:</b> PhysGeo video</div><div class="column"><b>Right:</b> Relit</div>
+        </div>
+      </div>
+      
+      <p class="wipe-text">The room lights are switched off and the red roof is marked as an emitter. The roof stays bright while the rest of the table falls into shade, through all three pick-and-place steps.</p>
+      <div class="video-compare-wrapper">
+        <div class="video-wipe-container sync" style="aspect-ratio:640/348">
+          <video class="videoA" data-src="rl_blocks_s2_input" muted playsinline></video>
+          <video class="videoB" data-src="rl_blocks_s2_glow_ambOff" muted playsinline></video>
+          <input type="range" min="0" max="100" value="50" class="video-compare-range" aria-label="Video comparison slider">
+          <div class="video-compare-handle"><span class="video-compare-handle-line"></span><span class="video-compare-handle-dot"></span></div>
+        </div>
+        <div class="columns is-mobile has-text-centered is-size-7-mobile is-vcentered wipe-labels">
+          <div class="column"><b>Left:</b> PhysGeo video</div><div class="column"><b>Right:</b> Relit</div>
+        </div>
+      </div>
 
-<script src="static/main.js"></script>
+      <h3 class="title is-4">Changing the room light</h3>
+      
+      <p class="wipe-text">Humanoid pouring wine with the room lights turned off. The pour and the filling glass are preserved.</p>
+      <div class="video-compare-wrapper">
+        <div class="video-wipe-container sync" style="aspect-ratio:640/348">
+          <video class="videoA" data-src="rl_wine_input" muted playsinline></video>
+          <video class="videoB" data-src="rl_wine_amb_off" muted playsinline></video>
+          <input type="range" min="0" max="100" value="50" class="video-compare-range" aria-label="Video comparison slider">
+          <div class="video-compare-handle"><span class="video-compare-handle-line"></span><span class="video-compare-handle-dot"></span></div>
+        </div>
+        <div class="columns is-mobile has-text-centered is-size-7-mobile is-vcentered wipe-labels">
+          <div class="column"><b>Left:</b> PhysGeo video</div><div class="column"><b>Right:</b> Room lights off</div>
+        </div>
+      </div>
+      
+      <p class="wipe-text">Robot arm lifting a milk bottle, room lights turned off.</p>
+      <div class="video-compare-wrapper">
+        <div class="video-wipe-container sync" style="aspect-ratio:640/348">
+          <video class="videoA" data-src="rl_grasp_input" muted playsinline></video>
+          <video class="videoB" data-src="rl_grasp_amb_off" muted playsinline></video>
+          <input type="range" min="0" max="100" value="50" class="video-compare-range" aria-label="Video comparison slider">
+          <div class="video-compare-handle"><span class="video-compare-handle-line"></span><span class="video-compare-handle-dot"></span></div>
+        </div>
+        <div class="columns is-mobile has-text-centered is-size-7-mobile is-vcentered wipe-labels">
+          <div class="column"><b>Left:</b> PhysGeo video</div><div class="column"><b>Right:</b> Room lights off</div>
+        </div>
+      </div>
+      
+      <p class="wipe-text">Cloth into the square tub, relit to a dim evening room.</p>
+      <div class="video-compare-wrapper">
+        <div class="video-wipe-container sync" style="aspect-ratio:640/348">
+          <video class="videoA" data-src="rl_cloth_s1_input" muted playsinline></video>
+          <video class="videoB" data-src="rl_cloth_s1_amb_on5" muted playsinline></video>
+          <input type="range" min="0" max="100" value="50" class="video-compare-range" aria-label="Video comparison slider">
+          <div class="video-compare-handle"><span class="video-compare-handle-line"></span><span class="video-compare-handle-dot"></span></div>
+        </div>
+        <div class="columns is-mobile has-text-centered is-size-7-mobile is-vcentered wipe-labels">
+          <div class="column"><b>Left:</b> PhysGeo video</div><div class="column"><b>Right:</b> Relit</div>
+        </div>
+      </div>
+      
+      <p class="wipe-text">Block house under a single overhead light: a pool of light on the table, the background in darkness.</p>
+      <div class="video-compare-wrapper">
+        <div class="video-wipe-container sync" style="aspect-ratio:640/348">
+          <video class="videoA" data-src="rl_blocks_s2_input" muted playsinline></video>
+          <video class="videoB" data-src="rl_blocks_s2_spot_white" muted playsinline></video>
+          <input type="range" min="0" max="100" value="50" class="video-compare-range" aria-label="Video comparison slider">
+          <div class="video-compare-handle"><span class="video-compare-handle-line"></span><span class="video-compare-handle-dot"></span></div>
+        </div>
+        <div class="columns is-mobile has-text-centered is-size-7-mobile is-vcentered wipe-labels">
+          <div class="column"><b>Left:</b> PhysGeo video</div><div class="column"><b>Right:</b> Single overhead light</div>
+        </div>
+      </div>
+    </div>
+    <div class="container is-max-widescreen" style="margin-top:3rem">
+      <h3 class="title is-4 centered-narrow">Light level, side by side</h3>
+      <p class="intro">The same generated video with the off-screen room lights switched off and on at two levels.
+        All four streams are frame-synchronised.</p>
+      <div class="scene-tabs rtabs" role="tablist"><button role="tab" aria-selected="true" data-rtab="grasp" class="button is-rounded">Robot arm lifting a milk bottle</button><button role="tab" aria-selected="false" data-rtab="wine" class="button is-rounded">Humanoid pouring wine</button><button role="tab" aria-selected="false" data-rtab="duck" class="button is-rounded">Dominoes and a rubber duck</button><button role="tab" aria-selected="false" data-rtab="house" class="button is-rounded">Roof onto the arch</button></div>
+      <div class="rpanel" data-rpanel="grasp"><div class="grid g4 sync hoverpause" data-group="rl_grasp" style="--ar:640/348"><figure class=ours><video data-src="rl_grasp_input" muted playsinline></video><figcaption>Generated video (input)</figcaption></figure><figure><video data-src="rl_grasp_amb_off" muted playsinline></video><figcaption>Off-screen lights off</figcaption></figure><figure><video data-src="rl_grasp_amb_on2" muted playsinline></video><figcaption>Off-screen lights on &middot; level 2</figcaption></figure><figure><video data-src="rl_grasp_amb_on5" muted playsinline></video><figcaption>Off-screen lights on &middot; level 5</figcaption></figure></div></div><div class="rpanel" data-rpanel="wine" hidden><div class="grid g4 sync hoverpause" data-group="rl_wine" style="--ar:640/348"><figure class=ours><video data-src="rl_wine_input" muted playsinline></video><figcaption>Generated video (input)</figcaption></figure><figure><video data-src="rl_wine_amb_off" muted playsinline></video><figcaption>Off-screen lights off</figcaption></figure><figure><video data-src="rl_wine_amb_on2" muted playsinline></video><figcaption>Off-screen lights on &middot; level 2</figcaption></figure><figure><video data-src="rl_wine_amb_on5" muted playsinline></video><figcaption>Off-screen lights on &middot; level 5</figcaption></figure></div></div><div class="rpanel" data-rpanel="duck" hidden><div class="grid g4 sync hoverpause" data-group="rl_duck" style="--ar:640/348"><figure class=ours><video data-src="rl_duck_input" muted playsinline></video><figcaption>Generated video (input)</figcaption></figure><figure><video data-src="rl_duck_amb_off" muted playsinline></video><figcaption>Off-screen lights off</figcaption></figure><figure><video data-src="rl_duck_amb_on2" muted playsinline></video><figcaption>Off-screen lights on &middot; level 2</figcaption></figure><figure><video data-src="rl_duck_amb_on5" muted playsinline></video><figcaption>Off-screen lights on &middot; level 5</figcaption></figure></div></div><div class="rpanel" data-rpanel="house" hidden><div class="grid g4 sync hoverpause" data-group="rl_house" style="--ar:640/348"><figure class=ours><video data-src="rl_house_input" muted playsinline></video><figcaption>Generated video (input)</figcaption></figure><figure><video data-src="rl_house_amb_off" muted playsinline></video><figcaption>Off-screen lights off</figcaption></figure><figure><video data-src="rl_house_amb_on2" muted playsinline></video><figcaption>Off-screen lights on &middot; level 2</figcaption></figure><figure><video data-src="rl_house_amb_on5" muted playsinline></video><figcaption>Off-screen lights on &middot; level 5</figcaption></figure></div></div>
+      <h3 class="title is-5 sub">Block house, 12&nbsp;s &mdash; four lighting conditions</h3>
+      <div class="grid g4 sync hoverpause" data-group="rl_blocks" style="--ar:640/348"><figure class=ours><video data-src="rl_blocks_s2_input" muted playsinline></video><figcaption>Generated video (input)</figcaption></figure><figure><video data-src="rl_blocks_s2_amb_off" muted playsinline></video><figcaption>Room lights off</figcaption></figure><figure><video data-src="rl_blocks_s2_glow_ambOff" muted playsinline></video><figcaption>Roof as light, room lights off</figcaption></figure><figure><video data-src="rl_blocks_s2_spot_warm" muted playsinline></video><figcaption>Single overhead light</figcaption></figure></div>
+      <h3 class="title is-5 sub">Head-on collision &mdash; the red ball as a lamp</h3>
+      <div class="grid g3 sync hoverpause" data-group="rl_balls" style="--ar:640/348"><figure class=ours><video data-src="rl_balls_input" muted playsinline></video><figcaption>Generated video (input)</figcaption></figure><figure><video data-src="rl_balls_glow_keepamb" muted playsinline></video><figcaption>Red ball emits, room lights kept</figcaption></figure><figure><video data-src="rl_balls_glow_ambOff" muted playsinline></video><figcaption>Red ball emits, room lights off</figcaption></figure></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="content has-text-centered"><p>Anonymous project page. Page layout follows the
+      <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> template; relighting uses
+      <a href="https://gr3en-relight.github.io/">GR3EN</a>.</p></div>
+  </footer>
+
+  <script src="static/main.js"></script>
 </body>
 </html>

@@ -30,7 +30,7 @@
     });
   });
   // gallery cards: a card is its own small group (generated video + optional simulation)
-  document.querySelectorAll(".card .pair").forEach(function (pair) {
+  document.querySelectorAll(".rcard .pair").forEach(function (pair) {
     pair.classList.add("sync");
     pair.querySelectorAll("video").forEach(function (v) {
       v.loop = false;
@@ -57,10 +57,10 @@
   document.querySelectorAll(".sync, .teaser video").forEach(function (el) { io.observe(el); });
 
   // ---- "show simulation" toggles ----
-  document.querySelectorAll(".card .toggle").forEach(function (b) {
+  document.querySelectorAll(".rcard .toggle").forEach(function (b) {
     b.setAttribute("aria-pressed", "false");
     b.addEventListener("click", function () {
-      var card = b.closest(".card"), sim = card.querySelector("video.sim"), on = sim.hidden;
+      var card = b.closest(".rcard"), sim = card.querySelector("video.sim"), on = sim.hidden;
       sim.hidden = !on; card.classList.toggle("with-sim", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
       b.textContent = on ? "hide geometry" : "show geometry";
@@ -69,7 +69,7 @@
   });
 
   // ---- comparison tabs + player bar ----
-  var tabs = document.querySelectorAll(".tabs [data-tab]"), panels = document.querySelectorAll(".tabpanel");
+  var tabs = document.querySelectorAll(".scene-tabs [data-tab]"), panels = document.querySelectorAll(".tabpanel");
   var bar = document.querySelector(".player-bar"), slow = false, paused = false;
   function current() { var p = document.querySelector(".tabpanel:not([hidden]) .sync"); return p; }
   function applyRate(g) { members(g).forEach(function (v) { v.playbackRate = slow ? 0.5 : 1; }); }
@@ -101,4 +101,52 @@
       document.querySelectorAll("#compare .sync").forEach(applyRate);
     }
   });
+  // ---- relighting: scene selector ----
+  var rtabs = document.querySelectorAll("[data-rtab]"), rpanels = document.querySelectorAll(".rpanel");
+  rtabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      rtabs.forEach(function (x) { x.setAttribute("aria-selected", x === t ? "true" : "false"); });
+      rpanels.forEach(function (p) {
+        var show = p.dataset.rpanel === t.dataset.rtab;
+        if (!show) p.querySelectorAll("video").forEach(function (v) { v.pause(); });
+        p.hidden = !show;
+        if (show) restart(p.querySelector(".sync"));
+      });
+    });
+  });
+
+  // ---- wipe comparison sliders ----
+  document.querySelectorAll(".video-wipe-container").forEach(function (c) {
+    var r = c.querySelector(".video-compare-range");
+    r.addEventListener("input", function () { c.style.setProperty("--p", r.value + "%"); });
+    // keep the two halves on the same frame: B follows A
+    var A = c.querySelector(".videoA"), B = c.querySelector(".videoB");
+    (function tick() {
+      if (A.readyState >= 2 && B.readyState >= 2 && !A.paused) {
+        if (B.paused && !B.ended) play(B);
+        if (Math.abs(B.currentTime - A.currentTime) > 0.07) B.currentTime = A.currentTime;
+      }
+      requestAnimationFrame(tick);
+    })();
+  });
+
+  // ---- hover to pause (grids only; mouse devices only) ----
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".grid.sync").forEach(function (g) {
+      g.querySelectorAll("video").forEach(function (v) {
+        var w = document.createElement("div"); w.className = "hover-wrap";
+        v.parentNode.insertBefore(w, v); w.appendChild(v);
+        var i = document.createElement("div"); i.className = "pause-indicator"; i.innerHTML = "&#10074;&#10074;"; w.appendChild(i);
+      });
+      g.addEventListener("mouseenter", function () {
+        if (g.dataset.paused) return;
+        g.dataset.paused = "hover"; g.classList.add("hover-paused"); members(g).forEach(function (v) { v.pause(); });
+      });
+      g.addEventListener("mouseleave", function () {
+        if (g.dataset.paused !== "hover") return;
+        delete g.dataset.paused; g.classList.remove("hover-paused");
+        if (members(g).every(function (m) { return m.ended; })) restart(g); else members(g).forEach(play);
+      });
+    });
+  }
 })();
