@@ -87,7 +87,7 @@
     <figure class="step out"><video data-src="ours_house_more" muted loop playsinline></video><figcaption><b>Generated video</b><span>geometry-conditioned Cosmos</span></figcaption></figure>
   </div>
 
-  <div class="three">
+  <div class="three four">
     <div>
       <h3 class="title is-5 sub">1&ensp;Photo to physical scene</h3>
       <p>Objects are represented by reconstructed or fitted primitive meshes, and the camera is fitted to image landmarks so
@@ -105,6 +105,16 @@
       <p>Training uses real manipulation clips with depth estimated by a monocular model and normals derived from it. Noise
         mixing and geometric augmentation bridge the gap between estimated depth at training time and clean simulator depth
         at test time.</p>
+    </div>
+  
+    <div>
+      <h3 class="title is-5 sub">4&ensp;Relighting from the same geometry</h3>
+      <p>The generated frames stay pixel-aligned with the simulator's depth and normals, so every pixel has a 3D
+        position and an orientation. We place coloured point lights in that 3D scene, move them over time and
+        re-shade each frame: diffuse shading with distance fall-off, and shadows found by marching from each surface
+        point towards the light through the depth map, with the depth of an occluder estimated from its on-screen
+        width. The new shading multiplies the generated frame and is smoothed with an image-guided filter, so light
+        and shadow edges follow the edges in the picture. No extra network or training is involved.</p>
     </div>
   </div>
 </div>
