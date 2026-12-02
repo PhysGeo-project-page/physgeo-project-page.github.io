@@ -115,3 +115,4 @@ figure.ours .score i::after { background: #000; }
   .pipeline .arrow { display: none; }
   .publication-title { font-size: 2rem !important; }
 }
+#relighting .title.is-4 { margin-top: 3.2rem; }

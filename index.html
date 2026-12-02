@@ -275,45 +275,67 @@
     <div class="container is-max-desktop">
       <h2 class="title is-3">Relighting the generated world</h2>
       <div class="content has-text-justified">
-        <p>Because the simulator fixes what happens, the look of the video can be edited afterwards without touching the
-          physics. Here we pass PhysGeo videos through <a href="https://gr3en-relight.github.io/">GR3EN</a>, an
-          off-the-shelf video relighting model, with no fine-tuning. The motion &mdash; every pick, push and
-          collision &mdash; is unchanged; only the illumination differs.</p>
+        <p>Every PhysGeo video comes with the simulator's per-frame depth and surface normals, pixel-aligned with the
+          generated frames. That is enough to light the scene again after generation: we place coloured point lights
+          in the 3D scene, move them over time, and re-shade each frame from its geometry, including the shadows the
+          robot and the objects cast. The motion is untouched &mdash; only the illumination changes.</p>
       </div>
       <div class="video-hint-banner"><strong>Tip:</strong> drag across a video to move the divider between the
-        generated video and its relit version. Hover over a grid of videos to pause it.</div>
-
-      <h3 class="title is-4">Objects as light sources</h3>
+        generated video and its relit version. Hover over a row of videos to pause it.</div>
       
-      <p class="wipe-text">The red ball is marked as an emitter. It becomes a glowing lamp, and its reflection on the table top travels with it through the collision.</p>
+      <h3 class="title is-4">Cloth into the square tub</h3>
+      
+      <p class="wipe-text">A warm light circles the room. Shadows of the arm, the bins and the sofa swing around as it moves.</p>
       <div class="video-compare-wrapper">
-        <div class="video-wipe-container sync" style="aspect-ratio:640/348">
-          <video class="videoA" data-src="rl_balls_input" muted playsinline></video>
-          <video class="videoB" data-src="rl_balls_glow_keepamb" muted playsinline></video>
+        <div class="video-wipe-container sync" style="aspect-ratio:640/360">
+          <video class="videoA" data-src="rg_cloth_input" muted playsinline></video>
+          <video class="videoB" data-src="rg_cloth_orbit" muted playsinline></video>
           <input type="range" min="0" max="100" value="50" class="video-compare-range" aria-label="Video comparison slider">
           <div class="video-compare-handle"><span class="video-compare-handle-line"></span><span class="video-compare-handle-dot"></span></div>
         </div>
         <div class="columns is-mobile has-text-centered is-size-7-mobile is-vcentered wipe-labels">
-          <div class="column"><b>Left:</b> PhysGeo video</div><div class="column"><b>Right:</b> Relit</div>
+          <div class="column"><b>Left:</b> PhysGeo video</div><div class="column"><b>Right:</b> Relit &middot; warm light orbiting the scene</div>
         </div>
       </div>
-
-    </div>
-    <div class="container is-max-widescreen" style="margin-top:3rem">
-      <h3 class="title is-4 centered-narrow">Light level, side by side</h3>
-      <p class="intro">The same generated video with the off-screen room lights switched off and on.
-        All three streams are frame-synchronised.</p>
-      <h3 class="title is-5 sub">Dominoes and a rubber duck</h3>
-      <div class="grid g3 sync hoverpause" data-group="rl_duck" style="--ar:640/348"><figure class=ours><video data-src="rl_duck_input" muted playsinline></video><figcaption>Generated video (input)</figcaption></figure><figure><video data-src="rl_duck_amb_off" muted playsinline></video><figcaption>Off-screen lights off</figcaption></figure><figure><video data-src="rl_duck_amb_on2" muted playsinline></video><figcaption>Off-screen lights on</figcaption></figure></div>
-      <h3 class="title is-5 sub">Roof onto the arch</h3>
-      <div class="grid g3 sync hoverpause" data-group="rl_house" style="--ar:640/348"><figure class=ours><video data-src="rl_house_input" muted playsinline></video><figcaption>Generated video (input)</figcaption></figure><figure><video data-src="rl_house_amb_off" muted playsinline></video><figcaption>Off-screen lights off</figcaption></figure><figure><video data-src="rl_house_amb_on2" muted playsinline></video><figcaption>Off-screen lights on</figcaption></figure></div>
+      <div class="grid g4 sync hoverpause" data-group="rg_cloth" style="--ar:640/360"><figure><video data-src="rg_cloth_duo" muted playsinline></video><figcaption>Magenta and cyan lights circling</figcaption></figure><figure><video data-src="rg_cloth_police" muted playsinline></video><figcaption>Red / blue flashing lights</figcaption></figure><figure><video data-src="rg_cloth_sunset" muted playsinline></video><figcaption>Low warm light sweeping across</figcaption></figure><figure><video data-src="rg_cloth_disco" muted playsinline></video><figcaption>Four coloured lights</figcaption></figure></div>
+      
+      <h3 class="title is-4">Block house, three pick-and-place steps</h3>
+      
+      <p class="wipe-text">Two coloured lights circle the table while the house is built; the gripper's shadow falls on the backdrop.</p>
+      <div class="video-compare-wrapper">
+        <div class="video-wipe-container sync" style="aspect-ratio:640/360">
+          <video class="videoA" data-src="rg_blocks_input" muted playsinline></video>
+          <video class="videoB" data-src="rg_blocks_duo" muted playsinline></video>
+          <input type="range" min="0" max="100" value="50" class="video-compare-range" aria-label="Video comparison slider">
+          <div class="video-compare-handle"><span class="video-compare-handle-line"></span><span class="video-compare-handle-dot"></span></div>
+        </div>
+        <div class="columns is-mobile has-text-centered is-size-7-mobile is-vcentered wipe-labels">
+          <div class="column"><b>Left:</b> PhysGeo video</div><div class="column"><b>Right:</b> Relit &middot; magenta and cyan lights circling</div>
+        </div>
+      </div>
+      <div class="grid g4 sync hoverpause" data-group="rg_blocks" style="--ar:640/360"><figure><video data-src="rg_blocks_orbit" muted playsinline></video><figcaption>Warm light orbiting the scene</figcaption></figure><figure><video data-src="rg_blocks_police" muted playsinline></video><figcaption>Red / blue flashing lights</figcaption></figure><figure><video data-src="rg_blocks_sunset" muted playsinline></video><figcaption>Low warm light sweeping across</figcaption></figure><figure><video data-src="rg_blocks_disco" muted playsinline></video><figcaption>Four coloured lights</figcaption></figure></div>
+      
+      <h3 class="title is-4">Apple onto the third step</h3>
+      
+      <p class="wipe-text">A low warm light sweeps across the table and the steps.</p>
+      <div class="video-compare-wrapper">
+        <div class="video-wipe-container sync" style="aspect-ratio:640/360">
+          <video class="videoA" data-src="rg_apple_input" muted playsinline></video>
+          <video class="videoB" data-src="rg_apple_sunset" muted playsinline></video>
+          <input type="range" min="0" max="100" value="50" class="video-compare-range" aria-label="Video comparison slider">
+          <div class="video-compare-handle"><span class="video-compare-handle-line"></span><span class="video-compare-handle-dot"></span></div>
+        </div>
+        <div class="columns is-mobile has-text-centered is-size-7-mobile is-vcentered wipe-labels">
+          <div class="column"><b>Left:</b> PhysGeo video</div><div class="column"><b>Right:</b> Relit &middot; low warm light sweeping across</div>
+        </div>
+      </div>
+      <div class="grid g3 sync hoverpause" data-group="rg_apple" style="--ar:640/360"><figure><video data-src="rg_apple_orbit" muted playsinline></video><figcaption>Warm light orbiting the scene</figcaption></figure><figure><video data-src="rg_apple_duo" muted playsinline></video><figcaption>Magenta and cyan lights circling</figcaption></figure><figure><video data-src="rg_apple_police" muted playsinline></video><figcaption>Red / blue flashing lights</figcaption></figure></div>
     </div>
   </section>
 
   <footer class="footer">
     <div class="content has-text-centered"><p>Anonymous project page. Page layout follows the
-      <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> template; relighting uses
-      <a href="https://gr3en-relight.github.io/">GR3EN</a>.</p></div>
+      <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> template.</p></div>
   </footer>
 
   <script src="static/main.js"></script>
