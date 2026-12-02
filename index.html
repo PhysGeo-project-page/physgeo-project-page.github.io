@@ -70,7 +70,7 @@
     <div class="arrow" aria-hidden="true"></div>
     <figure class="step out"><video data-src="ours_house_more" muted loop playsinline></video><figcaption><b>Generated video</b><span>geometry-conditioned Cosmos</span></figcaption></figure>
       <div class="arrow" aria-hidden="true"></div>
-    <figure class="step"><video data-src="rg_blocks_police_ref_pipe" muted loop playsinline></video><figcaption><b>Relit video</b><span>geometry-guided relighting</span></figcaption></figure>
+    <figure class="step"><video data-src="rg_blocks_police_ref_pipe" muted loop playsinline></video><figcaption><b>Relit video</b><span>geometry-guided, following GR3EN</span></figcaption></figure>
   </div>
 
   <div class="three four">
@@ -97,10 +97,10 @@
       <h3 class="title is-5 sub">4&ensp;Relighting</h3>
       <p>The generated frames stay pixel-aligned with the simulated depth and normals, so every pixel has a 3D position
         and an orientation. We place coloured lights in this 3D scene, move them over time, and shade every frame with
-        diffuse shading, fall-off and cast shadows. This geometric pass fixes where light and shadow fall. A generative
-        pass built on <a href="https://gr3en-relight.github.io/">GR3EN</a>, a video relighting diffusion model, then
-        re-synthesises the video with that lighting held fixed, so shading follows real surfaces rather than the
-        simplified simulation shapes.</p>
+        diffuse shading, fall-off and cast shadows. This fixes where light and shadow fall. Following
+        <a href="https://gr3en-relight.github.io/">GR3EN</a>, a video relighting diffusion model then re-synthesises
+        the video under that lighting, so shading follows real surfaces rather than the simplified simulation
+        shapes.</p>
     </div>
   </div>
 </div>
@@ -277,10 +277,10 @@
         <p>Every PhysGeo video comes with the simulator's per-frame depth and surface normals, pixel-aligned with the
           generated frames. That is enough to light the scene again after generation. We place coloured point lights
           in the 3D scene, move them over time, and shade each frame from its geometry, including the shadows the
-          robot and the objects cast; a generative pass built on
-          <a href="https://gr3en-relight.github.io/">GR3EN</a> then refines the result. The motion is untouched
+          robot and the objects cast; following <a href="https://gr3en-relight.github.io/">GR3EN</a>, a video
+          relighting diffusion model then synthesises the final appearance. The motion is untouched
           &mdash; only the illumination changes.</p>
-        <p class="stage-note">The block-house and apple clips show the refined result; the cloth clips show the output of the geometric pass.</p>
+        <p class="stage-note">The block-house and apple clips show the final result; the cloth clips show the geometric shading only.</p>
       </div>
       <div class="video-hint-banner"><strong>Tip:</strong> drag across a video to move the divider between the
         generated video and its relit version. Hover over a row of videos to pause it.</div>
