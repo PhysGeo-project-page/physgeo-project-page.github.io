@@ -98,9 +98,8 @@
       <p>The generated frames stay pixel-aligned with the simulated depth and normals, so every pixel has a 3D position
         and an orientation. We place coloured lights in this 3D scene, move them over time, and shade every frame with
         diffuse shading, fall-off and cast shadows. This fixes where light and shadow fall. Following
-        <a href="https://gr3en-relight.github.io/">GR3EN</a>, a video relighting diffusion model then re-synthesises
-        the video under that lighting, so shading follows real surfaces rather than the simplified simulation
-        shapes.</p>
+        <a href="https://gr3en-relight.github.io/">GR3EN</a>, a video relighting diffusion model then synthesises
+        the final relit video under that lighting.</p>
     </div>
   </div>
 </div>
@@ -334,10 +333,6 @@
     </div>
   </section>
 
-  <footer class="footer">
-    <div class="content has-text-centered"><p>Page layout follows the
-      <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> template.</p></div>
-  </footer>
 
   <script src="static/main.js"></script>
 </body>
