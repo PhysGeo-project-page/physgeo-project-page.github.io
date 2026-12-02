@@ -313,19 +313,6 @@
 
       <h3 class="title is-4">Changing the room light</h3>
       
-      <p class="wipe-text">Robot arm lifting a milk bottle, room lights turned off.</p>
-      <div class="video-compare-wrapper">
-        <div class="video-wipe-container sync" style="aspect-ratio:640/348">
-          <video class="videoA" data-src="rl_grasp_input" muted playsinline></video>
-          <video class="videoB" data-src="rl_grasp_amb_off" muted playsinline></video>
-          <input type="range" min="0" max="100" value="50" class="video-compare-range" aria-label="Video comparison slider">
-          <div class="video-compare-handle"><span class="video-compare-handle-line"></span><span class="video-compare-handle-dot"></span></div>
-        </div>
-        <div class="columns is-mobile has-text-centered is-size-7-mobile is-vcentered wipe-labels">
-          <div class="column"><b>Left:</b> PhysGeo video</div><div class="column"><b>Right:</b> Room lights off</div>
-        </div>
-      </div>
-      
       <p class="wipe-text">Cloth into the square tub, relit to a dim evening room.</p>
       <div class="video-compare-wrapper">
         <div class="video-wipe-container sync" style="aspect-ratio:640/348">
@@ -338,30 +325,15 @@
           <div class="column"><b>Left:</b> PhysGeo video</div><div class="column"><b>Right:</b> Relit</div>
         </div>
       </div>
-      
-      <p class="wipe-text">Block house under a single overhead light: a pool of light on the table, the background in darkness.</p>
-      <div class="video-compare-wrapper">
-        <div class="video-wipe-container sync" style="aspect-ratio:640/348">
-          <video class="videoA" data-src="rl_blocks_s2_input" muted playsinline></video>
-          <video class="videoB" data-src="rl_blocks_s2_spot_white" muted playsinline></video>
-          <input type="range" min="0" max="100" value="50" class="video-compare-range" aria-label="Video comparison slider">
-          <div class="video-compare-handle"><span class="video-compare-handle-line"></span><span class="video-compare-handle-dot"></span></div>
-        </div>
-        <div class="columns is-mobile has-text-centered is-size-7-mobile is-vcentered wipe-labels">
-          <div class="column"><b>Left:</b> PhysGeo video</div><div class="column"><b>Right:</b> Single overhead light</div>
-        </div>
-      </div>
     </div>
     <div class="container is-max-widescreen" style="margin-top:3rem">
       <h3 class="title is-4 centered-narrow">Light level, side by side</h3>
       <p class="intro">The same generated video with the off-screen room lights switched off and on at two levels.
         All four streams are frame-synchronised.</p>
-      <div class="scene-tabs rtabs" role="tablist"><button role="tab" aria-selected="true" data-rtab="grasp" class="button is-rounded">Robot arm lifting a milk bottle</button><button role="tab" aria-selected="false" data-rtab="duck" class="button is-rounded">Dominoes and a rubber duck</button><button role="tab" aria-selected="false" data-rtab="house" class="button is-rounded">Roof onto the arch</button></div>
-      <div class="rpanel" data-rpanel="grasp"><div class="grid g4 sync hoverpause" data-group="rl_grasp" style="--ar:640/348"><figure class=ours><video data-src="rl_grasp_input" muted playsinline></video><figcaption>Generated video (input)</figcaption></figure><figure><video data-src="rl_grasp_amb_off" muted playsinline></video><figcaption>Off-screen lights off</figcaption></figure><figure><video data-src="rl_grasp_amb_on2" muted playsinline></video><figcaption>Off-screen lights on &middot; level 2</figcaption></figure><figure><video data-src="rl_grasp_amb_on5" muted playsinline></video><figcaption>Off-screen lights on &middot; level 5</figcaption></figure></div></div><div class="rpanel" data-rpanel="duck" hidden><div class="grid g4 sync hoverpause" data-group="rl_duck" style="--ar:640/348"><figure class=ours><video data-src="rl_duck_input" muted playsinline></video><figcaption>Generated video (input)</figcaption></figure><figure><video data-src="rl_duck_amb_off" muted playsinline></video><figcaption>Off-screen lights off</figcaption></figure><figure><video data-src="rl_duck_amb_on2" muted playsinline></video><figcaption>Off-screen lights on &middot; level 2</figcaption></figure><figure><video data-src="rl_duck_amb_on5" muted playsinline></video><figcaption>Off-screen lights on &middot; level 5</figcaption></figure></div></div><div class="rpanel" data-rpanel="house" hidden><div class="grid g4 sync hoverpause" data-group="rl_house" style="--ar:640/348"><figure class=ours><video data-src="rl_house_input" muted playsinline></video><figcaption>Generated video (input)</figcaption></figure><figure><video data-src="rl_house_amb_off" muted playsinline></video><figcaption>Off-screen lights off</figcaption></figure><figure><video data-src="rl_house_amb_on2" muted playsinline></video><figcaption>Off-screen lights on &middot; level 2</figcaption></figure><figure><video data-src="rl_house_amb_on5" muted playsinline></video><figcaption>Off-screen lights on &middot; level 5</figcaption></figure></div></div>
-      <h3 class="title is-5 sub">Block house, 12&nbsp;s &mdash; four lighting conditions</h3>
-      <div class="grid g4 sync hoverpause" data-group="rl_blocks" style="--ar:640/348"><figure class=ours><video data-src="rl_blocks_s2_input" muted playsinline></video><figcaption>Generated video (input)</figcaption></figure><figure><video data-src="rl_blocks_s2_amb_off" muted playsinline></video><figcaption>Room lights off</figcaption></figure><figure><video data-src="rl_blocks_s2_glow_ambOff" muted playsinline></video><figcaption>Roof as light, room lights off</figcaption></figure><figure><video data-src="rl_blocks_s2_spot_warm" muted playsinline></video><figcaption>Single overhead light</figcaption></figure></div>
-      <h3 class="title is-5 sub">Head-on collision &mdash; the red ball as a lamp</h3>
-      <div class="grid g3 sync hoverpause" data-group="rl_balls" style="--ar:640/348"><figure class=ours><video data-src="rl_balls_input" muted playsinline></video><figcaption>Generated video (input)</figcaption></figure><figure><video data-src="rl_balls_glow_keepamb" muted playsinline></video><figcaption>Red ball emits, room lights kept</figcaption></figure><figure><video data-src="rl_balls_glow_ambOff" muted playsinline></video><figcaption>Red ball emits, room lights off</figcaption></figure></div>
+      <h3 class="title is-5 sub">Dominoes and a rubber duck</h3>
+      <div class="grid g4 sync hoverpause" data-group="rl_duck" style="--ar:640/348"><figure class=ours><video data-src="rl_duck_input" muted playsinline></video><figcaption>Generated video (input)</figcaption></figure><figure><video data-src="rl_duck_amb_off" muted playsinline></video><figcaption>Off-screen lights off</figcaption></figure><figure><video data-src="rl_duck_amb_on2" muted playsinline></video><figcaption>Off-screen lights on &middot; level 2</figcaption></figure><figure><video data-src="rl_duck_amb_on5" muted playsinline></video><figcaption>Off-screen lights on &middot; level 5</figcaption></figure></div>
+      <h3 class="title is-5 sub">Roof onto the arch</h3>
+      <div class="grid g4 sync hoverpause" data-group="rl_house" style="--ar:640/348"><figure class=ours><video data-src="rl_house_input" muted playsinline></video><figcaption>Generated video (input)</figcaption></figure><figure><video data-src="rl_house_amb_off" muted playsinline></video><figcaption>Off-screen lights off</figcaption></figure><figure><video data-src="rl_house_amb_on2" muted playsinline></video><figcaption>Off-screen lights on &middot; level 2</figcaption></figure><figure><video data-src="rl_house_amb_on5" muted playsinline></video><figcaption>Off-screen lights on &middot; level 5</figcaption></figure></div>
     </div>
   </section>
 
