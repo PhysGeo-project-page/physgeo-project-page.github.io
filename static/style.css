@@ -130,3 +130,12 @@ figure.ours .score i::after { background: #000; }
 @media (max-width: 1000px) { .publication-title { font-size: 3.7vw !important; } }
 .stage-note { color: #6b6b6b; font-size: .9rem; font-style: italic; }
 .abstract p { font-size: .9rem; line-height: 1.55; }
+/* header block: same typography as the ReAvatar4D page */
+@font-face { font-family: Lato; font-weight: 400; src: url(fonts/Lato-Regular.ttf); }
+@font-face { font-family: Lato; font-weight: 700; src: url(fonts/Lato-Bold.ttf); }
+.hero .publication-title { font-family: Lato, ui-sans-serif, -apple-system, "Segoe UI", sans-serif; font-weight: 700; color: #1d1d1f;
+  font-size: clamp(.85rem, 3.3vw, 2.3rem) !important; line-height: 1.12 !important; letter-spacing: -.01em; margin-bottom: 0 !important; }
+.hero .authors { font: 400 1.0625rem/1.55 Lato, ui-sans-serif, -apple-system, "Segoe UI", sans-serif; margin: 1.6rem 0 .3rem; color: #424245; -webkit-font-smoothing: antialiased; }
+.hero .aff { font: 400 .9rem/1.55 Lato, ui-sans-serif, -apple-system, "Segoe UI", sans-serif; color: #6e6e73; margin: 0; }
+.hero .aff { margin: .95rem 0 0; }
+.hero .publication-links { margin-top: 1.5rem; }
