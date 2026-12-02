@@ -45,8 +45,8 @@
     <figure><video data-src="ours_cloth" muted loop playsinline></video>
       <figcaption>Drop the blue cloth into the grey square tub.</figcaption></figure>
   </div>
-        <p class="caption teaser-caption">A single photograph is turned into a physical scene, the scene is
-          simulated, and a video model renders the simulated motion back into the photograph. The same geometry then
+        <p class="caption teaser-caption">A single image is turned into a physical scene, the scene is
+          simulated, and a video model renders the simulated motion back into the image. The same geometry then
           lets us change the physics or relight the result.</p>
       </div>
     </div>
@@ -60,13 +60,13 @@
     <div class="container is-max-widescreen">
   <h2 class="title is-3">Method</h2>
   <div class="pipeline six sync" data-group="pipe">
-    <figure class="step"><img data-poster="photo_house_more" alt="reference photograph"><figcaption><b>Photograph</b><span>input</span></figcaption></figure>
+    <figure class="step"><img data-poster="photo_house_more" alt="reference image"><figcaption><b>Image</b><span>input</span></figcaption></figure>
     <div class="arrow" aria-hidden="true"></div>
     <figure class="step"><video data-src="sim_house_more" muted loop playsinline></video><figcaption><b>Simulation</b><span>rigid bodies, contact</span></figcaption></figure>
     <div class="arrow" aria-hidden="true"></div>
-    <figure class="step"><video data-src="depth_house_more" muted loop playsinline></video><figcaption><b>Depth</b><span>in the photo's camera</span></figcaption></figure>
+    <figure class="step"><video data-src="depth_house_more" muted loop playsinline></video><figcaption><b>Depth</b><span>in the image's camera</span></figcaption></figure>
     <div class="arrow plus" aria-hidden="true"></div>
-    <figure class="step"><video data-src="normal_house_more" muted loop playsinline></video><figcaption><b>Normals</b><span>in the photo's camera</span></figcaption></figure>
+    <figure class="step"><video data-src="normal_house_more" muted loop playsinline></video><figcaption><b>Normals</b><span>in the image's camera</span></figcaption></figure>
     <div class="arrow" aria-hidden="true"></div>
     <figure class="step out"><video data-src="ours_house_more" muted loop playsinline></video><figcaption><b>Generated video</b><span>geometry-conditioned Cosmos</span></figcaption></figure>
       <div class="arrow" aria-hidden="true"></div>
@@ -75,7 +75,7 @@
 
   <div class="three four">
     <div>
-      <h3 class="title is-5 sub">1&ensp;Photo to physical scene</h3>
+      <h3 class="title is-5 sub">1&ensp;Image to physical scene</h3>
       <p>Objects are represented by reconstructed or fitted primitive meshes, and the camera is fitted to image landmarks so
         that simulated surfaces land on the right pixels. Robot motion is scripted; everything that is pushed, lifted, hit
         or dropped is simulated, with contact and penetration checks kept alongside the trajectory.</p>
@@ -109,7 +109,7 @@
   <section class="section" id="results">
     <div class="container is-max-widescreen">
   <h2 class="title is-3">Results</h2>
-  <p>Each video is generated from one real photograph and one task description. Use <em>show geometry</em> to see the
+  <p>Each video is generated from one real image and one task description. Use <em>show geometry</em> to see the
     surface normals of the simulated trajectory, which is what the video model is conditioned on.</p>
   <div class="gallery">
     <div class="rcard" data-task="house_more">
@@ -143,7 +143,7 @@
   <section class="section" id="compare">
     <div class="container is-max-widescreen">
   <h2 class="title is-3">Comparison</h2>
-  <p class="intro">Same photograph, same task description, same output length for every method. Baselines are open
+  <p class="intro">Same image, same task description, same output length for every method. Baselines are open
     image-to-video models: PhysisForcing (the physics-adapted Cosmos checkpoint we start from, without geometry),
     Wan2.2 (5B and 14B), Hy-Nomas and Cosmos3-Nano.</p>
 
@@ -229,15 +229,15 @@
   <section class="section" id="control">
     <div class="container is-max-widescreen">
   <h2 class="title is-3">Changing the physics, not the prompt</h2>
-  <p class="intro">We change one physical parameter in the simulator and render again with the <em>same</em> photograph,
+  <p class="intro">We change one physical parameter in the simulator and render again with the <em>same</em> image,
     prompt and seed. A text-only model can only be told about the change in words; here Wan2.2-5B receives the
     intervention in its prompt.</p>
 
   <h3 class="title is-5 sub">Domino split &mdash; the domino at the split is made 10&times; heavier</h3>
   <div class="grid g4 sync cf" data-group="cf_domino" style="--ar:4/3">
-    <figure class="ours"><video data-src="domino_ours_factual" muted loop playsinline></video><figcaption>Ours &middot; as photographed<span class="verdict ok">blue line falls</span></figcaption></figure>
+    <figure class="ours"><video data-src="domino_ours_factual" muted loop playsinline></video><figcaption>Ours &middot; as in the image<span class="verdict ok">blue line falls</span></figcaption></figure>
     <figure class="ours"><video data-src="domino_ours_heavy" muted loop playsinline></video><figcaption>Ours &middot; heavy domino<span class="verdict ok">blue line stands</span></figcaption></figure>
-    <figure><video data-src="domino_wan_factual" muted loop playsinline></video><figcaption>Wan2.2 &middot; as photographed<span class="verdict ok">blue line falls</span></figcaption></figure>
+    <figure><video data-src="domino_wan_factual" muted loop playsinline></video><figcaption>Wan2.2 &middot; as in the image<span class="verdict ok">blue line falls</span></figcaption></figure>
     <figure><video data-src="domino_wan_heavy" muted loop playsinline></video><figcaption>Wan2.2 &middot; told &ldquo;heavy&rdquo;<span class="verdict bad">blue line still falls</span></figcaption></figure>
   </div>
 
@@ -280,7 +280,7 @@
           robot and the objects cast; a generative pass built on
           <a href="https://gr3en-relight.github.io/">GR3EN</a> then refines the result. The motion is untouched
           &mdash; only the illumination changes.</p>
-        <p class="stage-note">The large comparisons for the block house and the apple show the refined result; the other clips show the output of the geometric pass.</p>
+        <p class="stage-note">The block-house and apple clips show the refined result; the cloth clips show the output of the geometric pass.</p>
       </div>
       <div class="video-hint-banner"><strong>Tip:</strong> drag across a video to move the divider between the
         generated video and its relit version. Hover over a row of videos to pause it.</div>
@@ -315,7 +315,7 @@
           <div class="column"><b>Left:</b> PhysGeo video</div><div class="column"><b>Right:</b> Relit &middot; magenta and cyan lights circling</div>
         </div>
       </div>
-      <div class="grid g4 sync hoverpause" data-group="rg_blocks" style="--ar:640/360"><figure><video data-src="rg_blocks_orbit" muted playsinline></video><figcaption>Warm light orbiting the scene</figcaption></figure><figure><video data-src="rg_blocks_police" muted playsinline></video><figcaption>Red / blue flashing lights</figcaption></figure><figure><video data-src="rg_blocks_sunset" muted playsinline></video><figcaption>Low warm light sweeping across</figcaption></figure><figure><video data-src="rg_blocks_disco" muted playsinline></video><figcaption>Four coloured lights</figcaption></figure></div>
+      <div class="grid g4 sync hoverpause" data-group="rg_blocks" style="--ar:640/360"><figure><video data-src="rg_blocks_orbit_ref" muted playsinline></video><figcaption>Warm light orbiting the scene</figcaption></figure><figure><video data-src="rg_blocks_police_ref" muted playsinline></video><figcaption>Red / blue flashing lights</figcaption></figure><figure><video data-src="rg_blocks_sunset_ref" muted playsinline></video><figcaption>Low warm light sweeping across</figcaption></figure><figure><video data-src="rg_blocks_disco_ref" muted playsinline></video><figcaption>Four coloured lights</figcaption></figure></div>
       
       <div class="rscene"></div>
       
@@ -331,7 +331,7 @@
           <div class="column"><b>Left:</b> PhysGeo video</div><div class="column"><b>Right:</b> Relit &middot; low warm light sweeping across</div>
         </div>
       </div>
-      <div class="grid g3 sync hoverpause" data-group="rg_apple" style="--ar:640/360"><figure><video data-src="rg_apple_orbit" muted playsinline></video><figcaption>Warm light orbiting the scene</figcaption></figure><figure><video data-src="rg_apple_duo" muted playsinline></video><figcaption>Magenta and cyan lights circling</figcaption></figure><figure><video data-src="rg_apple_police" muted playsinline></video><figcaption>Red / blue flashing lights</figcaption></figure></div>
+      <div class="grid g3 sync hoverpause" data-group="rg_apple" style="--ar:608/384"><figure><video data-src="rg_apple_orbit_ref" muted playsinline></video><figcaption>Warm light orbiting the scene</figcaption></figure><figure><video data-src="rg_apple_duo_ref" muted playsinline></video><figcaption>Magenta and cyan lights circling</figcaption></figure><figure><video data-src="rg_apple_police_ref" muted playsinline></video><figcaption>Red / blue flashing lights</figcaption></figure></div>
     </div>
   </section>
 
