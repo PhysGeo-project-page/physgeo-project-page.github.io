@@ -76,7 +76,7 @@
   <section class="section" id="method">
     <div class="container is-max-widescreen">
   <h2 class="title is-3">Method</h2>
-  <div class="pipeline sync" data-group="pipe">
+  <div class="pipeline six sync" data-group="pipe">
     <figure class="step"><img data-poster="photo_house_more" alt="reference photograph"><figcaption><b>Photograph</b><span>input</span></figcaption></figure>
     <div class="arrow" aria-hidden="true"></div>
     <figure class="step"><video data-src="sim_house_more" muted loop playsinline></video><figcaption><b>Simulation</b><span>rigid bodies, contact</span></figcaption></figure>
@@ -86,6 +86,8 @@
     <figure class="step"><video data-src="normal_house_more" muted loop playsinline></video><figcaption><b>Normals</b><span>in the photo's camera</span></figcaption></figure>
     <div class="arrow" aria-hidden="true"></div>
     <figure class="step out"><video data-src="ours_house_more" muted loop playsinline></video><figcaption><b>Generated video</b><span>geometry-conditioned Cosmos</span></figcaption></figure>
+      <div class="arrow" aria-hidden="true"></div>
+    <figure class="step"><video data-src="rg_blocks_duo" muted loop playsinline></video><figcaption><b>Relit video</b><span>moving coloured lights</span></figcaption></figure>
   </div>
 
   <div class="three four">
@@ -109,13 +111,12 @@
     </div>
   
     <div>
-      <h3 class="title is-5 sub">4&ensp;Relighting from the same geometry</h3>
-      <p>The generated frames stay pixel-aligned with the simulator's depth and normals, so every pixel has a 3D
-        position and an orientation. We place coloured point lights in that 3D scene, move them over time and
-        re-shade each frame: diffuse shading with distance fall-off, and shadows found by marching from each surface
-        point towards the light through the depth map, with the depth of an occluder estimated from its on-screen
-        width. The new shading multiplies the generated frame and is smoothed with an image-guided filter, so light
-        and shadow edges follow the edges in the picture. No extra network or training is involved.</p>
+      <h3 class="title is-5 sub">4&ensp;Relighting</h3>
+      <p>The generated frames stay pixel-aligned with the simulated depth and normals, so every pixel has a 3D position
+        and an orientation. Following the light-level control of <a href="https://gr3en-relight.github.io/">GR3EN</a>
+        &mdash; each light has its own colour and can be switched or moved &mdash; we place coloured lights in this 3D
+        scene and re-shade every frame with diffuse shading, fall-off and cast shadows, then smooth the result along
+        the edges of the image.</p>
     </div>
   </div>
 </div>
@@ -292,7 +293,8 @@
       <h2 class="title is-3">Relighting the generated world</h2>
       <div class="content has-text-justified">
         <p>Every PhysGeo video comes with the simulator's per-frame depth and surface normals, pixel-aligned with the
-          generated frames. That is enough to light the scene again after generation: we place coloured point lights
+          generated frames. That is enough to light the scene again after generation. Following the light-level
+          control of <a href="https://gr3en-relight.github.io/">GR3EN</a>, we place coloured point lights
           in the 3D scene, move them over time, and re-shade each frame from its geometry, including the shadows the
           robot and the objects cast. The motion is untouched &mdash; only the illumination changes.</p>
       </div>

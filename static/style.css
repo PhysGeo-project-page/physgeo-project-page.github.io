@@ -117,7 +117,11 @@ figure.ours .score i::after { background: #000; }
 }
 #relighting .title.is-4 { margin-top: 3.2rem; }
 .rscene { height: 2.4rem; }
-.three.four { grid-template-columns: repeat(2, 1fr); }
-@media (max-width: 900px) { .three.four { grid-template-columns: 1fr; } }
+.three.four { grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.three.four p { font-size: .9rem; text-align: left; }
+.pipeline.six { grid-template-columns: 1fr 18px 1fr 18px 1fr 18px 1fr 18px 1.15fr 18px 1.15fr; gap: 5px; }
+.pipeline.six .step figcaption { font-size: .85rem; }
+@media (max-width: 1100px) { .three.four { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) { .three.four { grid-template-columns: 1fr; } .pipeline.six { grid-template-columns: 1fr 1fr; } }
 #relighting .video-wipe-container { max-width: 640px; }  /* native resolution of the clips */
 #relighting .wipe-labels { max-width: 640px; margin-left: auto; margin-right: auto; }
