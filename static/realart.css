@@ -106,3 +106,4 @@ figcaption { font-size: 0.875rem; font-weight: 400; color: var(--text); }
   .pipeline.six { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero__title-main { animation: none; } }
+.title + .three, .title + .three.four { margin-top: 0; }
